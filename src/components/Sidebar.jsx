@@ -2,7 +2,22 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Users, Utensils, ClipboardList, Layers, Table, Settings, HelpCircle, LogOut } from 'lucide-react';
 
+import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+
 const Sidebar = () => {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      navigate('/login');
+    } catch (err) {
+      console.error('Failed to log out', err);
+    }
+  };
+
   const menuItems = [
     { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/' },
     { name: 'Restaurants', icon: <Utensils size={20} />, path: '/restaurants' },
@@ -19,15 +34,15 @@ const Sidebar = () => {
         <div style={{ backgroundColor: 'var(--primary)', padding: '8px', borderRadius: '8px', color: 'white', display: 'flex' }}>
           <LayoutDashboard size={24} />
         </div>
-        <span>Deliro</span>
+        <span>LEKA</span>
       </div>
 
       <div className="menu-section">
         <p className="menu-label">Main Menu</p>
         {menuItems.map((item) => (
-          <NavLink 
-            key={item.name} 
-            to={item.path} 
+          <NavLink
+            key={item.name}
+            to={item.path}
             className={({ isActive }) => `menu-item ${isActive ? 'active' : ''}`}
           >
             {item.icon}
@@ -46,13 +61,17 @@ const Sidebar = () => {
           <HelpCircle size={20} />
           <span>Information</span>
         </div>
+        <div className="menu-item" onClick={handleLogout} style={{ cursor: 'pointer', color: '#ff4d4f', marginTop: '12px' }}>
+          <LogOut size={20} />
+          <span>Log out</span>
+        </div>
       </div>
 
-      <div className="promo-banner">
+      {/* <div className="promo-banner">
         <h4 className="promo-title">Pro Plans</h4>
         <p className="promo-text">50% Off. Enjoy more features with Pro Plan</p>
         <button className="promo-btn">Try Pro</button>
-      </div>
+      </div> */}
     </div>
   );
 };
